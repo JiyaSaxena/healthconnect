@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree[wght].woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Blue palette — clear, trustworthy, calm */
+    --background: 0.975 0.008 240;
+    --foreground: 0.15 0.035 250;
+
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.035 250;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.035 250;
+
+    /* Primary: Medium blue */
+    --primary: 0.50 0.18 250;
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary: Light blue wash */
+    --secondary: 0.93 0.03 240;
+    --secondary-foreground: 0.30 0.10 250;
+
+    --muted: 0.94 0.012 240;
+    --muted-foreground: 0.50 0.04 240;
+
+    /* Accent: Sky blue */
+    --accent: 0.93 0.03 240;
+    --accent-foreground: 0.30 0.10 250;
+
+    --destructive: 0.58 0.22 25;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.88 0.020 240;
+    --input: 0.91 0.018 240;
+    --ring: 0.50 0.18 250;
+
+    /* Chart colors — blue spectrum */
+    --chart-1: 0.50 0.18 250;
+    --chart-2: 0.60 0.20 230;
+    --chart-3: 0.65 0.16 200;
+    --chart-4: 0.45 0.22 270;
+    --chart-5: 0.55 0.14 210;
+
+    --sidebar: 0.16 0.040 250;
+    --sidebar-foreground: 0.95 0.010 235;
+    --sidebar-primary: 0.65 0.20 240;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.26 0.055 250;
+    --sidebar-accent-foreground: 0.90 0.015 235;
+    --sidebar-border: 0.26 0.048 248;
+    --sidebar-ring: 0.65 0.20 240;
+
+    /* Health-specific tokens */
+    --health-heart: 0.62 0.22 25;
+    --health-steps: 0.50 0.18 250;
+    --health-water: 0.58 0.20 235;
+    --health-sleep: 0.52 0.20 265;
+    --health-success: 0.60 0.18 155;
+    --health-warning: 0.72 0.16 65;
+  }
+
+  .dark {
+    --background: 0.11 0.022 250;
+    --foreground: 0.94 0.012 235;
+
+    --card: 0.16 0.028 248;
+    --card-foreground: 0.94 0.012 235;
+
+    --popover: 0.19 0.030 246;
+    --popover-foreground: 0.94 0.012 235;
+
+    --primary: 0.62 0.20 245;
+    --primary-foreground: 0.10 0.015 250;
+
+    --secondary: 0.22 0.038 248;
+    --secondary-foreground: 0.85 0.018 235;
+
+    --muted: 0.21 0.030 248;
+    --muted-foreground: 0.58 0.030 240;
+
+    --accent: 0.25 0.042 248;
+    --accent-foreground: 0.85 0.018 235;
+
+    --destructive: 0.65 0.22 22;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.25 0.035 248;
+    --input: 0.23 0.032 248;
+    --ring: 0.62 0.20 245;
+
+    --chart-1: 0.62 0.20 245;
+    --chart-2: 0.68 0.18 225;
+    --chart-3: 0.72 0.14 200;
+    --chart-4: 0.58 0.24 268;
+    --chart-5: 0.65 0.16 210;
+
+    --sidebar: 0.13 0.026 252;
+    --sidebar-foreground: 0.92 0.012 235;
+    --sidebar-primary: 0.62 0.20 245;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.21 0.038 250;
+    --sidebar-accent-foreground: 0.85 0.018 235;
+    --sidebar-border: 0.21 0.035 250;
+    --sidebar-ring: 0.62 0.20 245;
+
+    --health-heart: 0.68 0.22 22;
+    --health-steps: 0.62 0.20 245;
+    --health-water: 0.62 0.20 230;
+    --health-sleep: 0.58 0.22 265;
+    --health-success: 0.66 0.18 155;
+    --health-warning: 0.74 0.16 65;
+  }
+
+  /* Theme variants */
+  .theme-forest {
+    --primary: 0.50 0.16 145;
+    --ring: 0.50 0.16 145;
+    --chart-1: 0.50 0.16 145;
+    --sidebar-primary: 0.50 0.16 145;
+  }
+
+  .theme-rose {
+    --primary: 0.58 0.20 355;
+    --ring: 0.58 0.20 355;
+    --chart-1: 0.58 0.20 355;
+    --sidebar-primary: 0.58 0.20 355;
+  }
+
+  .theme-purple {
+    --primary: 0.55 0.20 300;
+    --ring: 0.55 0.20 300;
+    --chart-1: 0.55 0.20 300;
+    --sidebar-primary: 0.55 0.20 300;
+  }
+
+  .theme-orange {
+    --primary: 0.65 0.20 50;
+    --ring: 0.65 0.20 50;
+    --chart-1: 0.65 0.20 50;
+    --sidebar-primary: 0.65 0.20 50;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .health-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary) / 0.12) 0%,
+      oklch(var(--health-steps) / 0.06) 100%
+    );
+  }
+
+  .sidebar-gradient {
+    background: linear-gradient(
+      180deg,
+      oklch(var(--sidebar)) 0%,
+      oklch(0.12 0.030 252) 100%
+    );
+  }
+
+  .metric-card-heart {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--health-heart) / 0.12) 0%,
+      oklch(var(--health-heart) / 0.04) 100%
+    );
+    border-color: oklch(var(--health-heart) / 0.25);
+  }
+
+  .metric-card-steps {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--health-steps) / 0.12) 0%,
+      oklch(var(--health-steps) / 0.04) 100%
+    );
+    border-color: oklch(var(--health-steps) / 0.25);
+  }
+
+  .metric-card-water {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--health-water) / 0.12) 0%,
+      oklch(var(--health-water) / 0.04) 100%
+    );
+    border-color: oklch(var(--health-water) / 0.25);
+  }
+
+  .metric-card-sleep {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--health-sleep) / 0.12) 0%,
+      oklch(var(--health-sleep) / 0.04) 100%
+    );
+    border-color: oklch(var(--health-sleep) / 0.25);
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.75; transform: scale(1.04); }
+  }
+
+  .breathing-inhale {
+    animation: breathe-in 4s ease-in-out forwards;
+  }
+
+  .breathing-hold {
+    animation: breathe-hold 7s ease-in-out forwards;
+  }
+
+  .breathing-exhale {
+    animation: breathe-out 8s ease-in-out forwards;
+  }
+
+  @keyframes breathe-in {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.4); opacity: 1; }
+  }
+
+  @keyframes breathe-hold {
+    from { transform: scale(1.4); opacity: 1; }
+    to { transform: scale(1.4); opacity: 0.9; }
+  }
+
+  @keyframes breathe-out {
+    from { transform: scale(1.4); opacity: 0.9; }
+    to { transform: scale(1); opacity: 0.6; }
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
